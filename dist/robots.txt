@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pedro-netto-portfolio.peds.chatgpt.site/sitemap.xml
