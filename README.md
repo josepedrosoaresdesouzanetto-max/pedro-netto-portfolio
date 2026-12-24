@@ -2,7 +2,7 @@
 
 Três estudos interativos sobre problemas de medição, qualidade de dados e priorização comercial. A página usa HTML e CSS pré-renderizados. Os gráficos e seletores funcionam sem JavaScript no navegador.
 
-[**Baixar a versão interativa em HTML**](https://github.com/josepedrosoaresdesouzanetto-max/pedro-netto-portfolio/raw/refs/heads/main/dist/pedro-netto.html) · [Currículo](public/curriculo-pedro-netto.pdf) · [LinkedIn](https://www.linkedin.com/in/pedro-netto-aaa739297/)
+[**Baixar a versão interativa em HTML**](https://github.com/josepedrosoaresdesouzanetto-max/pedro-netto-portfolio/releases/download/v1.0.0/pedro-netto.html) · [Currículo](public/curriculo-pedro-netto.pdf) · [LinkedIn](https://www.linkedin.com/in/pedro-netto-aaa739297/)
 
 ![Apresentação e gráfico mensal do portfólio](docs/portfolio.png)
 
