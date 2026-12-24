@@ -1,42 +1,37 @@
-# Pedro Netto | Portfólio
+# Pedro Netto · Análise de Dados e BI
 
-Portfólio e currículo de Pedro Netto para oportunidades em Análise de Dados e BI Júnior. Três estudos de caso: Olist Analytics Platform, Observatório de Acidentes de Trânsito no Brasil e Inteligência de Clientes em SQL. PC Blackbox Watchdog aparece como projeto complementar.
+Três estudos interativos sobre problemas de medição, qualidade de dados e priorização comercial. A página usa HTML e CSS pré-renderizados. Os gráficos e seletores funcionam sem JavaScript no navegador.
 
-## Stack e execução
+[**Baixar a versão interativa em HTML**](https://github.com/josepedrosoaresdesouzanetto-max/pedro-netto-portfolio/raw/refs/heads/main/dist/pedro-netto.html) · [Currículo](public/curriculo-pedro-netto.pdf) · [LinkedIn](https://www.linkedin.com/in/pedro-netto-aaa739297/)
 
-React, TypeScript, Vite e CSS. Node.js 22 ou superior.
+![Apresentação e gráfico mensal do portfólio](docs/portfolio.png)
+
+## Estudos
+
+| Projeto | O que explorar | Evidência |
+|---|---|---|
+| Olist | Selecione um dos 18 meses e compare duas maneiras de somar os itens de um pedido. | [Cálculo de GMV e teste de escala](https://github.com/josepedrosoaresdesouzanetto-max/olist-analytics-platform/blob/main/docs/granularidade.md) |
+| PRF | Alterne entre 2025 e os dois semestres. O ranking mostra as cinco maiores proporções fatais. | [Agregados e limitações](https://github.com/josepedrosoaresdesouzanetto-max/observatorio-acidentes-transito/blob/main/docs/10_demonstracao.md) |
+| Clientes | Abra cada segmento e confira a ação, o volume e a prioridade média na base sintética. | [Critérios de decisão](https://github.com/josepedrosoaresdesouzanetto-max/inteligencia-clientes-sql/blob/main/docs/logica_do_score.md) |
+
+## Desenvolvimento
+
+Use Node.js 22.12+ ou 24 e npm. O projeto usa React, TypeScript e Vite para gerar os documentos estáticos.
 
 ```sh
 npm ci
 npm run dev
-npm run lint
-npm run build
-npm run preview
 ```
 
-O build exporta HTML estático com conteúdo completo: os estudos de caso usam `details/summary` nativo e as animações são CSS. Nenhum JavaScript é carregado na produção. Fontes de sistema dispensam downloads de fontes. `prefers-reduced-motion` desativa animações para quem solicita menos movimento.
+## Validar a entrega
 
-## Deploy
+```sh
+npm run lint
+npm run build
+npx playwright install chromium --only-shell
+npm test
+```
 
-Publicação Sites: https://pedro-netto-portfolio.peds.chatgpt.site
+O build gera `dist/index.html` com currículo local e `dist/pedro-netto.html` para abrir como arquivo individual. Nesse segundo formato, o currículo e os links externos exigem internet. Os dois arquivos compartilham o mesmo conteúdo e os mesmos estilos incorporados.
 
-Vercel: importar este repositório, selecionar `main` como Production Branch e usar `pedro-netto-portfolio` como Project Name. `vercel.json` já define build e diretório. A integração Git nativa faz deploy automático a cada push na `main` após essa conexão. A autenticação e importação Vercel permanecem externas enquanto não houver sessão autorizada disponível. Não é necessário inserir secrets no código.
-
-GitHub Actions valida lint e build a cada push e pull request. O workflow de validação não publica na Vercel sozinho.
-
-## Conteúdo e fontes
-
-O layout e as animações foram adaptados diretamente do código da referência fornecida pelo proprietário: https://pedro-netto-dados.peds.chatgpt.site. A referência permanece separada e não foi modificada.
-
-Números e limitações conferidos em 10/09/2026 nos READMEs, relatórios e código dos repositórios:
-
-- https://github.com/josepedrosoaresdesouzanetto-max/olist-analytics-platform
-- https://github.com/josepedrosoaresdesouzanetto-max/observatorio-acidentes-transito
-- https://github.com/josepedrosoaresdesouzanetto-max/inteligencia-clientes-sql
-- https://github.com/josepedrosoaresdesouzanetto-max/PC-Blackbox-Watchdog
-
-Olist: sem PBIX montado e validado; gráficos e métricas são do dataset histórico. Observatório: 2026 parcial; nenhum endereço público de Streamlit encontrado. Clientes SQL: base sintética, regras heurísticas, sem previsão de Machine Learning.
-
-Currículo: versão Olist atualizada em 10/09/2026, fornecida no contexto autorizado, preservada integralmente em `public/curriculo-pedro-netto.pdf`. Experiências e formação refletem esse PDF. Para atualizar, substitua o arquivo conservando o nome.
-
-Edite o hero em `src/App.tsx`, estudos de caso e demais seções em `src/Sections.tsx`, e estilos em `src/style.css`.
+[Validação e fontes](VALIDACAO.md) · [Testes de navegador](scripts/validate.mjs) · [Integração contínua](.github/workflows/ci.yml)

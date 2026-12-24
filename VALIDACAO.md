@@ -1,23 +1,23 @@
-# Validação — 10/09/2026
+# Dados e critérios de validação
 
-- Build de produção e lint concluídos com sucesso.
-- HTML pré-renderizado com três estudos de caso completos, sem JavaScript no carregamento de produção.
-- Comparação visual em navegador real com o código original recuperado da referência. A URL original exige login; sua versão fonte foi renderizada localmente para a comparação lado a lado.
-- Arial/Helvetica e Georgia, paleta, composição das seções e CSS original usados como base direta. Contraste textual e legibilidade ajustados; conteúdo atualizado altera a altura de alguns blocos.
-- Animações originais: órbita externa 24 s, interna 18 s, cartões flutuantes 4 s. `prefers-reduced-motion` preservado.
-- Quadros de navegador de 1440, 1366, 768, 390 e 320 px inspecionados. Após correção, não há transbordamento horizontal em 320 px, inclusive com os três estudos expandidos. Os quadros usam o mesmo HTML/CSS de produção.
-- Abertura dos três estudos de caso por clique e teclado testada. Âncoras internas resolvem IDs existentes.
-- Download do PDF retornou HTTP 200 e `application/pdf`. SHA-256 idêntico ao arquivo de origem: `3e5f79e394506c51a4d57a80c1e2cc4bc6dec2da214d4650ee718ea6a31a318b`.
-- GitHub e repositórios consultados diretamente. LinkedIn resolve para o destino solicitado, porém exige login para exibir o perfil neste navegador; o conteúdo do perfil não foi validado por trás dessa tela.
-- Alertas antigos de `createRoot` durante edição/HMR foram identificados como exclusivos da prévia de desenvolvimento. A produção é HTML estático sem React em execução.
-- Vercel exige autenticação. Nenhum deploy Vercel ou integração Git automática é alegado como concluído; o projeto tem configuração pronta para importação da branch `main`.
+O portfólio usa um [recorte estático](src/data.json). Nenhuma consulta é enviada a bancos externos pelo navegador. A origem dos números fica nos três estudos vinculados. Para atualizar o recorte, reconstrua os dados na origem, confira os totais abaixo e versione o JSON junto com o novo build.
 
-## Proveniência das métricas
+## Vendas
 
-Olist: commit `53377fae22d232bb4a7f7962ebedf959aa955f43`, README, `reports/business/metrics.json`, relatório executivo e auditoria final.
+As 18 barras mostram a soma mensal de `item_value` em `fact_orders` para `is_delivered`, por mês de `purchase_date` entre fevereiro de 2017 e julho de 2018. Os totais de R$ 13.221.498,11 e R$ 592.465,57 usam todo o histórico entregue. A demonstração de R$ 350 e R$ 500 usa a amostra sintética do [experimento](https://github.com/josepedrosoaresdesouzanetto-max/olist-analytics-platform/blob/main/docs/granularidade.md).
 
-Observatório: commit `512315870c23a68693446dc092539a0e7f5ed302`, README e relatório final. DuckDB não foi incluído na stack deste estudo por não ter sido confirmado na implementação consultada.
+Olist e colaboradores, [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). Os valores derivados e o gráfico preservam atribuição e licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-Clientes SQL: commit `13fb9f44c5c6416bd62aa94d329e34f674f24f6d`, README, lógica do score, resultados e SQL de segmentação.
+## Rodovias
 
-Resultados são de projetos pessoais, sem equivalência a experiência profissional contratada. Olist usa dados históricos; PRF inclui 2026 parcial; Clientes SQL usa base sintética.
+Os valores vêm das [contagens da PRF por UF e mês](https://github.com/josepedrosoaresdesouzanetto-max/observatorio-acidentes-transito/blob/main/relatorios/tabelas/ocorrencias_2025_uf_mes.csv). Cada linha do JSON tem UF, total de acidentes e total de acidentes com ao menos uma morte. O numerador e o denominador dos semestres devem somar os valores anuais de cada UF. Somadas, as 27 UFs devem resultar em 72.529 registros e 5.210 acidentes fatais.
+
+## Clientes
+
+A [consulta](https://github.com/josepedrosoaresdesouzanetto-max/inteligencia-clientes-sql) agrupa por segmento e ação, com pesos de 40%, 35% e 25%. A soma das sete contagens deve ser 1.000. A carteira é sintética. O recorte não inclui dados individuais.
+
+## Esta versão
+
+O teste Playwright verifica ausência de rolagem horizontal, âncoras internas, seleção de mês por clique e teclado, junção direta, alternância dos semestres e abertura de um segmento em 320, 390, 768, 1024 e 1440 pixels. Os testes rodam com JavaScript desativado na página. Os resultados são capturados em `output/playwright/`.
+
+O currículo fica em `public/curriculo-pedro-netto.pdf`. A publicação no domínio do portfólio é independente do workflow de validação.
